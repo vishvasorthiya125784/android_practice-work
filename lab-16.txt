@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:background="#FFF8FF">
+
+    <TextView
+        android:id="@+id/txt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hello World!"
+        android:textSize="16sp"
+        android:textColor="#777777"
+        android:padding="20dp"/>
+
+</LinearLayout>
+
+package com.bv.menusinandroid;
+
+import android.os.Bundle;
+import android.view.ContextMenu;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    TextView txt;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        txt = findViewById(R.id.txt);
+
+        // Register Context Menu
+        registerForContextMenu(txt);
+    }
+
+    // Context Menu
+    @Override
+    public void onCreateContextMenu(ContextMenu menu, View v,
+                                    ContextMenu.ContextMenuInfo menuInfo) {
+
+        super.onCreateContextMenu(menu, v, menuInfo);
+
+        // Menu Items
+        menu.add(0, 1, 0, "Save");
+        menu.add(0, 2, 1, "Delete");
+    }
+
+    // Menu Item Click
+    @Override
+    public boolean onContextItemSelected(@NonNull MenuItem item) {
+
+        if (item.getItemId() == 1) {
+
+            Toast.makeText(this, "Save Selected",
+                    Toast.LENGTH_SHORT).show();
+
+            return true;
+
+        } else if (item.getItemId() == 2) {
+
+            Toast.makeText(this, "Delete Selected",
+                    Toast.LENGTH_SHORT).show();
+
+            return true;
+        }
+
+        return super.onContextItemSelected(item);
+    }
+}
+
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/item1"
+        android:title="Home" />
+
+    <item
+        android:id="@+id/item2"
+        android:title="Settings" />
+
+    <item
+        android:id="@+id/item3"
+        android:title="About" />
+
+</menu>
+
+
+<resources>
+
+    <style name="Theme.MenuExample"
+        parent="Theme.AppCompat.Light.DarkActionBar">
+
+        <item name="colorPrimary">#673AB7</item>
+        <item name="colorPrimaryDark">#512DA8</item>
+        <item name="colorAccent">#FF4081</item>
+
+    </style>
+
+</resources>
+
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="true"
+        android:label="Menus in Android"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MenuExample">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+
+        </activity>
+
+    </application>
+
+</manifest>
+
+
