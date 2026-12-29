@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="10dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Video View Application"
+        android:textSize="25sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:padding="15dp" />
+
+    <VideoView
+        android:id="@+id/videoView"
+        android:layout_width="match_parent"
+        android:layout_height="300dp" />
+
+</LinearLayout>
+
+package com.bv.videoview;
+
+import android.os.Bundle;
+import android.net.Uri;
+import android.widget.VideoView;
+import android.widget.MediaController;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    VideoView videoView;
+    MediaController mediaController;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        setContentView(R.layout.activity_main);
+
+        videoView = findViewById(R.id.videoView);
+
+        // Load video from raw folder
+        Uri videoUri = Uri.parse(
+                "android.resource://" +
+                        getPackageName() + "/" + R.raw.data
+        );
+
+        videoView.setVideoURI(videoUri);
+
+        // Add media controller
+        mediaController = new MediaController(this);
+
+        mediaController.setAnchorView(videoView);
+
+        videoView.setMediaController(mediaController);
+
+        // Start video when ready
+        videoView.setOnPreparedListener(mp -> {
+            videoView.start();
+        });
+
+        // Handle video errors
+        videoView.setOnErrorListener((mp, what, extra) -> {
+
+            Toast.makeText(
+                    MainActivity.this,
+                    "Unable to play video",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            return true;
+        });
+    }
+}
